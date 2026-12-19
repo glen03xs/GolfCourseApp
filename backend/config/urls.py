@@ -16,8 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from ninja import NinjaAPI
+
+from accounts.api import router as users_router
+
+api = NinjaAPI()
+api.add_router("/users", users_router)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("_allauth/", include("allauth.headless.urls"))
+    path("_allauth/", include("allauth.headless.urls")),
+    path("api/", api.urls)
 ]
+
